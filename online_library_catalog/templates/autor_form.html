@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block title %}{% if autor %}Editar Autor{% else %}Novo Autor{% endif %} - Atena Library{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <a href="{{ url_for('listar_autores') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 1rem;"><i class="fa-solid fa-arrow-left"></i> Voltar para Listagem</a>
+    <h1>
+        {% if autor %}
+            <i class="fa-solid fa-user-pen"></i> Editar Autor: {{ autor.nome }}
+        {% else %}
+            <i class="fa-solid fa-user-plus"></i> Cadastrar Novo Autor
+        {% endif %}
+    </h1>
+    <p style="color: var(--text-secondary);">Preencha os campos abaixo para registrar ou atualizar as informações do escritor.</p>
+</div>
+
+<div class="edit-container">
+    <form action="{% if autor %}{{ url_for('editar_autor', id=autor.id) }}{% else %}{{ url_for('criar_autor') }}{% endif %}" method="POST">
+        <div class="form-group">
+            <label for="nome"><i class="fa-solid fa-user-tag"></i> Nome Completo <span style="color: var(--color-danger);">*</span></label>
+            <input type="text" id="nome" name="nome" class="form-control" placeholder="Ex: Machado de Assis" value="{{ autor.nome if autor else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="data_nascimento"><i class="fa-solid fa-calendar-days"></i> Data de Nascimento</label>
+            <input type="date" id="data_nascimento" name="data_nascimento" class="form-control" value="{{ autor.data_nascimento if autor else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="biografia"><i class="fa-solid fa-file-invoice"></i> Biografia / Resumo da Carreira</label>
+            <textarea id="biografia" name="biografia" class="form-control" placeholder="Escreva uma breve biografia sobre a vida e as obras do autor...">{{ autor.biografia if autor else '' }}</textarea>
+        </div>
+
+        <div class="btn-group" style="margin-top: 1.5rem; justify-content: flex-end;">
+            <a href="{{ url_for('listar_autores') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn"><i class="fa-solid fa-floppy-disk"></i> Salvar Autor</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

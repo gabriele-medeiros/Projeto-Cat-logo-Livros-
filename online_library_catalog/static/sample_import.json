@@ -1,0 +1,27 @@
+[
+  {
+    "titulo": "O Cortiço",
+    "autor": "Aluísio Azevedo",
+    "categoria": "Naturalismo"
+  },
+  {
+    "titulo": "Iracema",
+    "autor": "José de Alencar",
+    "categoria": "Romantismo"
+  },
+  {
+    "titulo": "O Alquimista",
+    "autor": "Paulo Coelho",
+    "categoria": "Ficção/Espiritualidade"
+  },
+  {
+    "titulo": "A Revolução dos Bichos",
+    "autor": "George Orwell",
+    "categoria": "Sátira Política"
+  },
+  {
+    "titulo": "Sapiens: Uma Breve História da Humanidade",
+    "autor": "Yuval Noah Harari",
+    "categoria": "História/Antropologia"
+  }
+]

@@ -1,0 +1,85 @@
+{% extends 'layout.html' %}
+
+{% block title %}Avaliações - Atena Library{% endblock %}
+
+{% block content %}
+<div class="table-header-actions">
+    <div>
+        <h1><i class="fa-solid fa-star"></i> Avaliações dos Leitores</h1>
+        <p style="color: var(--text-secondary);">Veja o que os membros da biblioteca andam falando e avaliando sobre as obras literárias.</p>
+    </div>
+</div>
+
+<div class="table-container">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 250px;">Livro</th>
+                    <th style="width: 150px;">Avaliador</th>
+                    <th style="width: 130px;">Nota</th>
+                    <th>Comentário / Resenha</th>
+                    <th style="width: 150px;">Data</th>
+                    <th style="width: 100px; text-align: center;">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if avaliacoes %}
+                    {% for avaliacao in avaliacoes %}
+                        <tr>
+                            <td>
+                                <strong>{{ avaliacao.livro_titulo }}</strong><br>
+                                <span style="font-size: 0.8rem; color: var(--text-secondary);">Por {{ avaliacao.autor_nome }}</span>
+                            </td>
+                            <td>
+                                <i class="fa-solid fa-circle-user" style="color: var(--color-primary); font-size: 0.85rem; margin-right: 0.3rem;"></i>
+                                {{ avaliacao.usuario_nome }}
+                            </td>
+                            <td>
+                                <span class="badge badge-nota">
+                                    {% for i in range(5) %}
+                                        {% if i < avaliacao.nota %}
+                                            <i class="fa-solid fa-star" style="color: #fbc02d; font-size: 0.8rem;"></i>
+                                        {% else %}
+                                            <i class="fa-regular fa-star" style="color: #e0e0e0; font-size: 0.8rem;"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </span>
+                            </td>
+                            <td style="color: var(--text-secondary); max-width: 350px; font-size: 0.9rem;">
+                                {{ avaliacao.comentario or 'Sem comentários.' }}
+                            </td>
+                            <td style="font-size: 0.85rem; color: var(--text-secondary);">
+                                {{ avaliacao.data_avaliacao }}
+                            </td>
+                            <td>
+                                <div class="action-links" style="justify-content: center;">
+                                    {% if session.get('usuario_id') == avaliacao.usuario_id %}
+                                        <a href="{{ url_for('editar_avaliacao', id=avaliacao.id) }}" class="action-link" title="Editar Avaliação">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <form action="{{ url_for('deletar_avaliacao', id=avaliacao.id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Deseja realmente excluir sua avaliação?');">
+                                            <button type="submit" class="action-link delete" title="Excluir Avaliação" style="border: none; cursor: pointer; height: 32px; width: 32px;">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <span style="font-size: 0.8rem; color: var(--color-border);" title="Apenas o autor da avaliação pode alterá-la"><i class="fa-solid fa-lock"></i> Restrito</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                            <i class="fa-solid fa-star-half-stroke" style="font-size: 2.5rem; margin-bottom: 1rem; display: block; color: var(--color-border);"></i>
+                            Nenhuma avaliação cadastrada ainda. Vá para a seção de <a href="{{ url_for('listar_livros') }}" style="font-weight: 700; text-decoration: underline; color: var(--color-primary);">Livros</a> para avaliar uma obra!
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

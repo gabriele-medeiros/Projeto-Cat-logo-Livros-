@@ -1,0 +1,107 @@
+{% extends 'layout.html' %}
+
+{% block title %}Painel Principal - Atena Library{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="margin-bottom: 0.2rem;"><i class="fa-solid fa-gauge"></i> Painel Geral</h1>
+    <p style="color: var(--text-secondary);">Bem-vindo, <strong>{{ session.get('usuario_nome') }}</strong>! Selecione uma opção para gerenciar o catálogo da biblioteca.</p>
+</div>
+
+<!-- Estatísticas Rápidas -->
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-pen-nib"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Autores</h3>
+            <div class="stat-number">{{ stats.autores }}</div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-book"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Livros no Catálogo</h3>
+            <div class="stat-number">{{ stats.livros }}</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Avaliações</h3>
+            <div class="stat-number">{{ stats.avaliacoes }}</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Livros Importados</h3>
+            <div class="stat-number">{{ stats.importados }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Grade de Menu de Ações -->
+<div class="menu-section">
+    <h2><i class="fa-solid fa-bars"></i> Menu de Funcionalidades</h2>
+    <div class="menu-grid">
+        <!-- Cartão Autores -->
+        <div class="menu-card">
+            <div class="menu-card-header">
+                <div class="menu-card-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                <h3 class="menu-card-title">Gerenciar Autores</h3>
+                <p class="menu-card-desc">Cadastre, edite, consulte a biografia e remova autores de livros da plataforma.</p>
+            </div>
+            <a href="{{ url_for('listar_autores') }}" class="btn" style="text-align: center; justify-content: center; width: 100%;">
+                <i class="fa-solid fa-arrow-right"></i> Ir para Autores
+            </a>
+        </div>
+
+        <!-- Cartão Livros -->
+        <div class="menu-card">
+            <div class="menu-card-header">
+                <div class="menu-card-icon"><i class="fa-solid fa-book"></i></div>
+                <h3 class="menu-card-title">Gerenciar Livros</h3>
+                <p class="menu-card-desc">Gerencie o acervo de livros do catálogo, filtre por categoria e vincule a autores.</p>
+            </div>
+            <a href="{{ url_for('listar_livros') }}" class="btn" style="text-align: center; justify-content: center; width: 100%;">
+                <i class="fa-solid fa-arrow-right"></i> Ir para Livros
+            </a>
+        </div>
+
+        <!-- Cartão Avaliações -->
+        <div class="menu-card">
+            <div class="menu-card-header">
+                <div class="menu-card-icon"><i class="fa-solid fa-star"></i></div>
+                <h3 class="menu-card-title">Avaliações de Livros</h3>
+                <p class="menu-card-desc">Visualize notas e resenhas críticas criadas por membros sobre os livros cadastrados.</p>
+            </div>
+            <a href="{{ url_for('listar_avaliacoes') }}" class="btn" style="text-align: center; justify-content: center; width: 100%;">
+                <i class="fa-solid fa-arrow-right"></i> Ir para Avaliações
+            </a>
+        </div>
+
+        <!-- Cartão Ferramentas -->
+        <div class="menu-card">
+            <div class="menu-card-header">
+                <div class="menu-card-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3 class="menu-card-title">Ferramentas de Dados</h3>
+                <p class="menu-card-desc">Exporte todos os dados das tabelas em formato JSON compactado em ZIP, ou faça importações via URL.</p>
+            </div>
+            <a href="{{ url_for('ferramentas') }}" class="btn btn-accent" style="text-align: center; justify-content: center; width: 100%;">
+                <i class="fa-solid fa-arrow-right"></i> Ir para Ferramentas
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

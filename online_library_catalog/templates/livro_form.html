@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+
+{% block title %}{% if livro %}Editar Livro{% else %}Novo Livro{% endif %} - Atena Library{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <a href="{{ url_for('listar_livros') }}" class="btn btn-secondary btn-sm" style="margin-bottom: 1rem;"><i class="fa-solid fa-arrow-left"></i> Voltar para Listagem</a>
+    <h1>
+        {% if livro %}
+            <i class="fa-solid fa-book-bookmark"></i> Editar Livro: {{ livro.titulo }}
+        {% else %}
+            <i class="fa-solid fa-book-medical"></i> Adicionar Livro ao Catálogo
+        {% endif %}
+    </h1>
+    <p style="color: var(--text-secondary);">Preencha os campos abaixo para registrar ou atualizar as informações do livro.</p>
+</div>
+
+{% if not autores %}
+<div style="background-color: #fff3cd; color: #856404; padding: 1.5rem; border-radius: 10px; border-left: 5px solid #ffc107; margin-bottom: 2rem;">
+    <h3><i class="fa-solid fa-triangle-exclamation"></i> Atenção!</h3>
+    <p style="margin-top: 0.5rem; font-size: 0.95rem;">
+        Você não pode cadastrar um livro sem antes possuir pelo menos um autor registrado no sistema. 
+        Por favor, <a href="{{ url_for('criar_autor') }}" style="color: #533f03; font-weight: 700; text-decoration: underline;">clique aqui para cadastrar um autor</a> primeiro.
+    </p>
+</div>
+{% endif %}
+
+<div class="edit-container">
+    <form action="{% if livro %}{{ url_for('editar_livro', id=livro.id) }}{% else %}{{ url_for('criar_livro') }}{% endif %}" method="POST">
+        <div class="form-group">
+            <label for="titulo"><i class="fa-solid fa-heading"></i> Título do Livro <span style="color: var(--color-danger);">*</span></label>
+            <input type="text" id="titulo" name="titulo" class="form-control" placeholder="Ex: Dom Casmurro" value="{{ livro.titulo if livro else '' }}" required {% if not autores %}disabled{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label for="autor_id"><i class="fa-solid fa-user-nib"></i> Autor do Livro <span style="color: var(--color-danger);">*</span></label>
+            <select id="autor_id" name="autor_id" class="form-control" required {% if not autores %}disabled{% endif %}>
+                <option value="" disabled selected>Selecione um escritor...</option>
+                {% for autor in autores %}
+                    <option value="{{ autor.id }}" {% if livro and livro.autor_id == autor.id %}selected{% endif %}>{{ autor.nome }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div>
+                <label for="genero"><i class="fa-solid fa-tags"></i> Gênero / Categoria <span style="color: var(--color-danger);">*</span></label>
+                <input type="text" id="genero" name="genero" class="form-control" placeholder="Ex: Romance, Ficção, Suspense" value="{{ livro.genero if livro else '' }}" required {% if not autores %}disabled{% endif %}>
+            </div>
+            <div>
+                <label for="ano"><i class="fa-solid fa-calendar-days"></i> Ano de Publicação <span style="color: var(--color-danger);">*</span></label>
+                <input type="number" id="ano" name="ano" class="form-control" placeholder="Ex: 1899" min="1" max="2100" value="{{ livro.ano if livro else '' }}" required {% if not autores %}disabled{% endif %}>
+            </div>
+        </div>
+
+        <div class="btn-group" style="margin-top: 1.5rem; justify-content: flex-end;">
+            <a href="{{ url_for('listar_livros') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn" {% if not autores %}disabled style="background-color: var(--text-secondary); cursor: not-allowed; box-shadow: none;"{% endif %}>
+                <i class="fa-solid fa-floppy-disk"></i> Salvar Livro
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

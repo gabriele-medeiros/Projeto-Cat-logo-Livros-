@@ -1,0 +1,103 @@
+{% extends 'layout.html' %}
+
+{% block title %}Ferramentas de Dados - Atena Library{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1><i class="fa-solid fa-screwdriver-wrench"></i> Ferramentas de Dados</h1>
+    <p style="color: var(--text-secondary);">Realize importações de dados remotos via HTTP ou exporte a base de dados em formato compactado ZIP contendo arquivos JSON.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
+    
+    <!-- Export Card -->
+    <div class="menu-card" style="margin: 0; min-height: auto;">
+        <div class="menu-card-header">
+            <div class="menu-card-icon" style="color: var(--color-primary);"><i class="fa-solid fa-file-zipper"></i></div>
+            <h3 class="menu-card-title">Exportar Dados da Aplicação</h3>
+            <p class="menu-card-desc" style="margin-bottom: 1rem;">
+                Faz o download de um arquivo compactado `.zip` contendo os dados das tabelas de <strong>usuários, autores, livros e avaliações</strong> no formato estruturado `.json`.
+            </p>
+        </div>
+        <a href="{{ url_for('exportar_dados') }}" class="btn" style="text-align: center; justify-content: center; width: 100%;">
+            <i class="fa-solid fa-download"></i> Exportar Agora (ZIP)
+        </a>
+    </div>
+
+    <!-- Import Card -->
+    <div class="menu-card" style="margin: 0; min-height: auto;">
+        <div class="menu-card-header">
+            <div class="menu-card-icon" style="color: var(--color-accent);"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+            <h3 class="menu-card-title">Importar Dados Externos</h3>
+            <p class="menu-card-desc" style="margin-bottom: 1rem;">
+                Informe um endereço da web (URL) contendo um arquivo JSON válido de livros. O sistema fará a requisição HTTP e salvará os dados em uma tabela dedicada.
+            </p>
+        </div>
+        
+        <form action="{{ url_for('importar_dados') }}" method="POST" style="margin-top: auto;">
+            <div class="form-group">
+                <label for="url_importacao">Endereço Web (URL)</label>
+                <input type="url" id="url_importacao" name="url" class="form-control" 
+                       value="{{ local_url }}" placeholder="http://exemplo.com/livros.json" required>
+            </div>
+            <button type="submit" class="btn btn-accent" style="text-align: center; justify-content: center; width: 100%; margin-top: 0.5rem;">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Executar Importação
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Listagem de Dados Importados -->
+<div>
+    <h2><i class="fa-solid fa-table-list"></i> Dados Importados Pelo Sistema</h2>
+    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Registros lidos via requisição HTTP e salvos na tabela <strong>dados_importados</strong>.</p>
+    
+    <div class="table-container">
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">ID</th>
+                        <th>Título do Livro</th>
+                        <th>Autor</th>
+                        <th style="width: 180px;">Categoria</th>
+                        <th>URL de Origem</th>
+                        <th style="width: 160px;">Data de Importação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if importados %}
+                        {% for item in importados %}
+                            <tr>
+                                <td>#{{ item.id }}</td>
+                                <td><strong>{{ item.titulo }}</strong></td>
+                                <td>
+                                    <i class="fa-solid fa-user" style="color: var(--color-primary); font-size: 0.8rem; margin-right: 0.3rem;"></i>
+                                    {{ item.autor or 'Desconhecido' }}
+                                </td>
+                                <td>
+                                    <span class="badge badge-genre">{{ item.categoria or 'Nenhum' }}</span>
+                                </td>
+                                <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--text-secondary);" title="{{ item.url_origem }}">
+                                    {{ item.url_origem }}
+                                </td>
+                                <td style="font-size: 0.85rem; color: var(--text-secondary);">
+                                    {{ item.data_importacao }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                                <i class="fa-solid fa-circle-info" style="font-size: 2.5rem; margin-bottom: 1rem; display: block; color: var(--color-border);"></i>
+                                Nenhum dado importado no momento. Use o formulário acima para buscar dados da web!
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

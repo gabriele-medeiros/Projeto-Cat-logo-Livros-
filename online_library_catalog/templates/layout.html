@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Catálogo de Biblioteca{% endblock %}</title>
+    <!-- FontAwesome para ícones premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Folha de estilo customizada -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo-link">
+                <i class="fa-solid fa-book-open logo-text" style="font-size: 1.8rem; color: var(--color-primary);"></i>
+                <span class="logo-text">Atena<span>Library</span></span>
+            </a>
+            <nav>
+                <ul>
+                    {% if session.get('usuario_id') %}
+                        <li class="{% if request.path == '/dashboard' %}active{% endif %}">
+                            <a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-house"></i> Início</a>
+                        </li>
+                        <li class="{% if request.path.startswith('/autores') %}active{% endif %}">
+                            <a href="{{ url_for('listar_autores') }}"><i class="fa-solid fa-pen-nib"></i> Autores</a>
+                        </li>
+                        <li class="{% if request.path.startswith('/livros') %}active{% endif %}">
+                            <a href="{{ url_for('listar_livros') }}"><i class="fa-solid fa-book"></i> Livros</a>
+                        </li>
+                        <li class="{% if request.path.startswith('/avaliacoes') %}active{% endif %}">
+                            <a href="{{ url_for('listar_avaliacoes') }}"><i class="fa-solid fa-star"></i> Avaliações</a>
+                        </li>
+                        <li class="{% if request.path == '/ferramentas' %}active{% endif %}">
+                            <a href="{{ url_for('ferramentas') }}"><i class="fa-solid fa-screwdriver-wrench"></i> Ferramentas</a>
+                        </li>
+                        <li class="{% if request.path == '/sobre' %}active{% endif %}">
+                            <a href="{{ url_for('sobre') }}"><i class="fa-solid fa-circle-info"></i> Sobre</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('logout') }}" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+                        </li>
+                    {% else %}
+                        <li class="{% if request.path == '/login' or request.path == '/' %}active{% endif %}">
+                            <a href="{{ url_for('login') }}"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+                        </li>
+                        <li class="{% if request.path == '/register' %}active{% endif %}">
+                            <a href="{{ url_for('register') }}"><i class="fa-solid fa-user-plus"></i> Cadastrar-se</a>
+                        </li>
+                        <li class="{% if request.path == '/sobre' %}active{% endif %}">
+                            <a href="{{ url_for('sobre') }}"><i class="fa-solid fa-circle-info"></i> Sobre</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Mensagens Flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}" id="flash-{{ loop.index }}">
+                            <span>
+                                {% if category == 'sucesso' %}
+                                    <i class="fa-solid fa-circle-check"></i>
+                                {% else %}
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                {% endif %}
+                                {{ message }}
+                            </span>
+                            <button class="flash-close" onclick="document.getElementById('flash-{{ loop.index }}').style.display='none'">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Atena Library. Desenvolvido por <span>Gabriele Soares Medeiros</span> (Matrícula: 2840482323029).</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

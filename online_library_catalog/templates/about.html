@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+
+{% block title %}Sobre o Projeto - Atena Library{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-header">
+        <h1><i class="fa-solid fa-circle-info"></i> Sobre o Projeto</h1>
+        <p>Desenvolvimento de Aplicações e Sistemas Web - Trabalho Prático de Programação</p>
+    </div>
+
+    <div class="about-section">
+        <h2><i class="fa-solid fa-bullseye"></i> Tema e Objetivo</h2>
+        <p style="margin-bottom: 1rem; line-height: 1.7; font-size: 1.05rem;">
+            O **Atena Library** é um sistema de catálogo e recomendação de livros online desenvolvido para facilitar o gerenciamento de autores, livros e suas respectivas avaliações críticas feitas por usuários cadastrados.
+        </p>
+        <p style="line-height: 1.7; font-size: 1.05rem;">
+            A aplicação implementa o controle completo do acervo através de operações de persistência de dados (CRUD) estruturadas no banco de dados **SQLite**, bem como rotinas de importação de fontes externas via requisição HTTP de dados JSON e exportação de backup de dados integral compactado no formato **ZIP**.
+        </p>
+    </div>
+
+    <div class="about-section">
+        <h2><i class="fa-solid fa-code"></i> Arquitetura Tecnológica</h2>
+        <ul style="list-style-type: none; margin-left: 0.5rem; margin-top: 0.8rem; line-height: 1.8;">
+            <li><i class="fa-solid fa-chevron-right" style="color: var(--color-accent); font-size: 0.8rem;"></i> <strong>Backend:</strong> Python com micro-framework Flask para roteamento de endpoints e APIs.</li>
+            <li><i class="fa-solid fa-chevron-right" style="color: var(--color-accent); font-size: 0.8rem;"></i> <strong>Banco de Dados:</strong> SQLite 3, utilizando relacionamento de chaves estrangeiras com ações em cascata.</li>
+            <li><i class="fa-solid fa-chevron-right" style="color: var(--color-accent); font-size: 0.8rem;"></i> <strong>Frontend:</strong> HTML5 e CSS3 puros, com estilização moderna, responsiva e focada na experiência do usuário.</li>
+            <li><i class="fa-solid fa-chevron-right" style="color: var(--color-accent); font-size: 0.8rem;"></i> <strong>Bibliotecas Auxiliares:</strong> `requests` para importação web, `zipfile` para empacotamento em tempo de execução e `hashlib` para segurança básica de senhas.</li>
+        </ul>
+    </div>
+
+    <div class="about-section">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Desenvolvedores</h2>
+        <div class="developer-card">
+            <div class="dev-avatar">
+                GS
+            </div>
+            <div class="dev-info">
+                <h3>Gabriele Soares Medeiros</h3>
+                <p><i class="fa-solid fa-id-card"></i> Matrícula: <strong>2840482323029</strong></p>
+                <p><i class="fa-solid fa-envelope"></i> Instituição de Ensino Superior</p>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Voltar ao Início</a>
+    </div>
+</div>
+{% endblock %}
